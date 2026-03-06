@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-01-18T18:12:52Z",
+  "poe1": {
+    "current_league": "Keepers",
+    "source": "poe_api"
+  },
+  "poe2": {
+    "current_league": "Fate of the Vaal",
+    "source": "poe_ninja"
+  }
+}

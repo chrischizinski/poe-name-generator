@@ -1,0 +1,92 @@
+{
+  "games": {
+    "poe1": {
+      "logo": "icons/poe1/logo.png"
+    },
+    "poe2": {
+      "logo": "icons/poe2/logo.png"
+    }
+  },
+  "classes": {
+    "poe1": {
+      "Marauder": "icons/poe1/classes/Marauder_character_class.png",
+      "Duelist": "icons/poe1/classes/Duelist_character_class.png",
+      "Ranger": "icons/poe1/classes/Ranger_character_class.png",
+      "Shadow": "icons/poe1/classes/Shadow_character_class.png",
+      "Witch": "icons/poe1/classes/Witch_character_class.png",
+      "Templar": "icons/poe1/classes/Templar_character_class.png",
+      "Scion": "icons/poe1/classes/112px-Scion_character_class.png"
+    },
+    "poe2": {
+      "Warrior": "icons/poe2/classes/112px-Warrior_portrait.png",
+      "Huntress": "icons/poe2/classes/112px-Huntress_portrait.png",
+      "Sorceress": "icons/poe2/classes/112px-Sorceress_portrait.png",
+      "Monk": "icons/poe2/classes/112px-Monk_portrait.png",
+      "Ranger": "icons/poe2/classes/112px-Ranger_portrait.png",
+      "Mercenary": "icons/poe2/classes/112px-Mercenary_portrait.png",
+      "Druid": "icons/poe2/classes/112px-Druid_portrait.png",
+      "Witch": "icons/poe2/classes/112px-Witch_portrait.png"
+    }
+  },
+  "ascendancies": {
+    "poe1": {
+      "Ascendant": "icons/poe1/ascendancies/Ascendant_avatar.png",
+      "Assassin": "icons/poe1/ascendancies/Assassin_avatar.png",
+      "Berserker": "icons/poe1/ascendancies/Berserker_avatar.png",
+      "Champion": "icons/poe1/ascendancies/Champion_avatar.png",
+      "Chieftain": "icons/poe1/ascendancies/Chieftain_avatar.png",
+      "Deadeye": "icons/poe1/ascendancies/Deadeye_avatar.png",
+      "Elementalist": "icons/poe1/ascendancies/Elementalist_avatar.png",
+      "Gladiator": "icons/poe1/ascendancies/Gladiator_avatar.png",
+      "Guardian": "icons/poe1/ascendancies/Guardian_avatar.png",
+      "Hierophant": "icons/poe1/ascendancies/Hierophant_avatar.png",
+      "Inquisitor": "icons/poe1/ascendancies/Inquisitor_avatar.png",
+      "Juggernaut": "icons/poe1/ascendancies/Juggernaut_avatar.png",
+      "Necromancer": "icons/poe1/ascendancies/Necromancer_avatar.png",
+      "Occultist": "icons/poe1/ascendancies/Occultist_avatar.png",
+      "Pathfinder": "icons/poe1/ascendancies/Pathfinder_avatar.png",
+      "Saboteur": "icons/poe1/ascendancies/Saboteur_avatar.png",
+      "Slayer": "icons/poe1/ascendancies/Slayer_avatar.png",
+      "Trickster": "icons/poe1/ascendancies/Trickster_avatar.png",
+      "Warden": "icons/poe1/ascendancies/Warden_avatar.png"
+    },
+    "poe2": {
+      "Abyssal Lich": "icons/poe2/ascendancies/84px-Abyssal_Lich_portrait.png",
+      "Acolyte of Chayula": "icons/poe2/ascendancies/84px-Acolyte_of_Chayula_portrait.png",
+      "Amazon": "icons/poe2/ascendancies/84px-Amazon_portrait.png",
+      "Blood Mage": "icons/poe2/ascendancies/84px-Blood_Mage_portrait.png",
+      "Chronomancer": "icons/poe2/ascendancies/84px-Chronomancer_portrait.png",
+      "Deadeye": "icons/poe2/ascendancies/84px-Deadeye_portrait.png",
+      "Disciple of Varashta": "icons/poe2/ascendancies/84px-Disciple_of_Varashta_portrait.png",
+      "Gemling Legionnaire": "icons/poe2/ascendancies/84px-Gemling_Legionnaire_portrait.png",
+      "Infernalist": "icons/poe2/ascendancies/84px-Infernalist_portrait.png",
+      "Invoker": "icons/poe2/ascendancies/84px-Invoker_portrait.png",
+      "Lich": "icons/poe2/ascendancies/84px-Lich_portrait.png",
+      "Oracle": "icons/poe2/ascendancies/84px-Oracle_portrait.png",
+      "Pathfinder": "icons/poe2/ascendancies/84px-Pathfinder_portrait.png",
+      "Ritualist": "icons/poe2/ascendancies/84px-Ritualist_portrait.png",
+      "Shaman": "icons/poe2/ascendancies/84px-Shaman_portrait.png",
+      "Smith of Kitava": "icons/poe2/ascendancies/84px-Smith_of_Kitava_portrait.png",
+      "Stormweaver": "icons/poe2/ascendancies/84px-Stormweaver_portrait.png",
+      "Tactician": "icons/poe2/ascendancies/84px-Tactician_portrait.png",
+      "Titan": "icons/poe2/ascendancies/84px-Titan_portrait.png",
+      "Warbringer": "icons/poe2/ascendancies/84px-Warbringer_portrait.png",
+      "Witchhunter": "icons/poe2/ascendancies/84px-Witchhunter_portrait.png"
+    }
+  },
+  "bloodlines": {
+    "poe1": {
+      "Aul": "icons/poe1/bloodlines/84px-AulBloodlineNotable_passive_skill_icon.png",
+      "Olroth": "icons/poe1/bloodlines/84px-BloodLineOlrothNotable_(AtlasTrees)_passive_skill_icon.png",
+      "Breach": "icons/poe1/bloodlines/84px-BreachNotable4_(AtlasTrees)_passive_skill_icon.png",
+      "Delirium": "icons/poe1/bloodlines/84px-DeliriumNotable1_(AtlasTrees)_passive_skill_icon.png",
+      "Farrul": "icons/poe1/bloodlines/84px-FarrulNotable1_(AtlasTrees)_passive_skill_icon.png",
+      "Harvest": "icons/poe1/bloodlines/84px-HarvestNotable6_(AtlasTrees)_passive_skill_icon.png",
+      "Lich": "icons/poe1/bloodlines/84px-LichNode1_(AtlasTrees)_passive_skill_icon.png",
+      "Lycia": "icons/poe1/bloodlines/84px-LyciaNotable1_(AtlasTrees)_passive_skill_icon.png",
+      "Ritual": "icons/poe1/bloodlines/84px-RitualBloodLineNotable_passive_skill_icon.png",
+      "Ultimatum": "icons/poe1/bloodlines/84px-UltimatumNotable1_(AtlasTrees)_passive_skill_icon.png"
+    },
+    "poe2": {}
+  }
+}

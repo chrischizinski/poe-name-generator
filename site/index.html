@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate lore-inspired character names for Path of Exile 1 and Path of Exile 2 based on your chosen class and ascendancy.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="manifest.json">
+    <title>Path of Exile Character Name Generator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="app-container">
+        <aside class="side-panel left-panel" aria-label="Name generation controls">
+            <div class="panel-header">
+                <h2>Controls</h2>
+            </div>
+            <div class="panel-content" role="form" aria-label="Name generator settings">
+                <div class="control-group">
+                    <label for="game-select">Game Version</label>
+                    <div class="select-wrapper">
+                        <img src="" id="game-version-icon" class="control-icon" alt="" role="presentation">
+                        <select id="game-select" class="select-control" aria-label="Select game version">
+                            <option value="poe2">Path of Exile 2</option>
+                            <option value="poe1">Path of Exile 1</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="class-select">Class</label>
+                    <div class="select-wrapper">
+                        <img src="" id="class-icon" class="control-icon" alt="" role="presentation">
+                        <select id="class-select" class="select-control" aria-label="Select character class" aria-required="true">
+                            <option value="">Select a class...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-group" id="ascendancy-group" style="display: none;">
+                    <label for="ascendancy-select">Ascendancy (Optional)</label>
+                    <div class="select-wrapper">
+                        <img src="" id="ascendancy-icon" class="control-icon" alt="" role="presentation">
+                        <select id="ascendancy-select" class="select-control" disabled aria-label="Select ascendancy class">
+                            <option value="">Select an ascendancy...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="style-select">Name Style</label>
+                    <select id="style-select" class="select-control" aria-label="Select name generation style">
+                        <option value="mixed">Mixed</option>
+                        <option value="simple">Simple</option>
+                        <option value="compound">Compound</option>
+                        <option value="complex">Complex</option>
+                    </select>
+                    <div id="style-preview" class="style-preview" aria-live="polite">e.g., DarkWhisper</div>
+                </div>
+                <div class="control-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="underscore-check" class="checkbox-control" aria-describedby="underscore-mode">
+                        Allow Underscores
+                    </label>
+                    <select id="underscore-mode" class="select-control" aria-label="Underscore frequency mode">
+                        <option value="auto">Auto (Weighted)</option>
+                        <option value="always">Always</option>
+                    </select>
+                </div>
+                <div class="themes-display" id="themes-display" role="status" aria-live="polite">
+                    <span class="themes-label">Themes:</span>
+                    <span id="themes-list" aria-label="Current class themes"></span>
+                </div>
+            </div>
+            <div class="panel-header">
+                <h2>Custom</h2>
+            </div>
+            <div class="panel-content">
+                <div class="control-group">
+                    <label for="custom-prefix">Custom Prefix</label>
+                    <input type="text" id="custom-prefix" class="text-input" placeholder="e.g., DM" maxlength="12" 
+                           aria-label="Custom name prefix" pattern="[a-zA-Z]*" 
+                           aria-describedby="custom-prefix-help">
+                    <small id="custom-prefix-help" class="input-help">Letters only, max 12 characters</small>
+                </div>
+                <div class="control-group">
+                    <label for="custom-suffix">Custom Suffix</label>
+                    <input type="text" id="custom-suffix" class="text-input" placeholder="e.g., Chris" maxlength="12"
+                           aria-label="Custom name suffix" pattern="[a-zA-Z]*"
+                           aria-describedby="custom-suffix-help">
+                    <small id="custom-suffix-help" class="input-help">Letters only, max 12 characters</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" role="main" id="main-content">
+            <header class="main-header">
+                <h1>Path of Exile Name Generator</h1>
+                <div class="league-status" id="league-status" role="status" aria-live="polite">Updated for current league</div>
+            </header>
+            <div id="loading-overlay" class="loading-overlay" style="display: none;" role="alert" aria-live="assertive">
+                <div class="loading-spinner"></div>
+                <p>Loading name data...</p>
+            </div>
+            <div id="error-message" class="error-message" style="display: none;" role="alert" aria-live="assertive"></div>
+            <div class="name-display-area">
+                <div id="name-display" class="name-display" role="region" aria-live="polite" aria-label="Generated name display">
+                    <div class="name-placeholder">Select a class to begin</div>
+                </div>
+                <div id="name-info" class="name-info" style="display: none;" role="status" aria-live="polite">
+                    <span id="name-length" aria-label="Name length"></span>
+                    <span id="name-validity" aria-label="Name validity status"></span>
+                </div>
+                <button id="copy-btn" class="btn-copy" style="display: none;" aria-label="Copy generated name to clipboard">
+                    Copy Name
+                </button>
+            </div>
+            <div class="generation-controls">
+                <button id="generate-btn" class="btn-generate" disabled 
+                        aria-label="Generate single name" 
+                        aria-keyshortcuts="Space Enter">
+                    Generate
+                </button>
+                <div class="batch-controls">
+                    <button id="generate-batch-btn" class="btn-generate-batch" disabled
+                            aria-label="Generate multiple names at once">
+                        Generate Batch
+                    </button>
+                    <select id="batch-count" class="batch-select" aria-label="Number of names to generate in batch">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+            </div>
+            <div class="batch-results" id="batch-results" style="display: none;" role="region" aria-label="Batch generation results">
+                <div class="batch-header">
+                    <h3>Generated Batch</h3>
+                    <button id="regenerate-btn" class="btn-regenerate" aria-label="Regenerate batch">↻</button>
+                </div>
+                <div id="batch-list" class="batch-list" role="list"></div>
+            </div>
+        </main>
+
+        <aside class="side-panel right-panel" aria-label="Name generation history">
+            <div class="panel-header">
+                <h2>History</h2>
+                <button id="clear-history-btn" class="btn-clear" aria-label="Clear all history">Clear</button>
+                <button id="export-history-btn" class="btn-export" aria-label="Export history as JSON" style="display: none;">
+                    Export
+                </button>
+            </div>
+            <div id="history-list" class="panel-content history-list" role="list" aria-live="polite">
+                <div class="history-empty">No names generated yet</div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="js/name-generator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

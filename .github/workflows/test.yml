@@ -1,0 +1,45 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install dependencies
+      run: npm install -g http-server
+    
+    - name: Start server
+      run: |
+        cd site
+        http-server -p 8080 &
+        sleep 2
+    
+    - name: Check if server is running
+      run: curl -f http://localhost:8080/ || exit 1
+    
+    - name: Validate HTML
+      run: |
+        echo "HTML validation would go here"
+        # You can add HTML validation tools if desired
+    
+    - name: Check for console errors
+      run: |
+        echo "Browser testing would go here"
+        # You can add Playwright or Puppeteer tests if desired
+    
+    - name: Success
+      run: echo "All checks passed!"

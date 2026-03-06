@@ -1,0 +1,20 @@
+{
+  "name": "Path of Exile Name Generator",
+  "short_name": "PoE Names",
+  "description": "Generate lore-inspired character names for Path of Exile 1 and Path of Exile 2",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/poe1/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "utilities"],
+  "lang": "en-US"
+}

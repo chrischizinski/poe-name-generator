@@ -1,0 +1,36 @@
+{
+  "shared": {
+    "classes": {
+      "Marauder": "fantasy",
+      "Duelist": "fantasy",
+      "Ranger": "fantasy",
+      "Shadow": "scifi",
+      "Witch": "horror",
+      "Templar": "fantasy",
+      "Scion": "fantasy",
+      "Warrior": "fantasy",
+      "Huntress": "fantasy",
+      "Sorceress": "fantasy",
+      "Monk": "fantasy",
+      "Mercenary": "scifi",
+      "Druid": "fantasy"
+    },
+    "ascendancies": {
+      "Necromancer": "horror",
+      "Occultist": "horror",
+      "Assassin": "horror",
+      "Trickster": "horror",
+      "Abyssal Lich": "horror",
+      "Acolyte of Chayula": "horror",
+      "Blood Mage": "horror",
+      "Infernalist": "horror",
+      "Lich": "horror",
+      "Ritualist": "horror",
+      "Witchhunter": "horror",
+      "Chronomancer": "scifi",
+      "Gemling Legionnaire": "scifi",
+      "Tactician": "scifi"
+    },
+    "bloodlines_bucket": "horror"
+  }
+}
